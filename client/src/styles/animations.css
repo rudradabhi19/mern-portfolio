@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Kinetic Motion & Scroll-Driven Animations (Reduced-Motion Safe)
+   ========================================================================== */
+
+@keyframes aurora-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(3%, -4%, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-3%, 3%, 0) scale(0.96);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes morph-halo {
+  0%,
+  100% {
+    border-radius: 60% 40% 55% 45% / 48% 58% 42% 52%;
+    transform: scale(1) rotate(0deg);
+  }
+  33% {
+    border-radius: 44% 56% 38% 62% / 58% 42% 56% 44%;
+    transform: scale(1.04) rotate(6deg);
+  }
+  66% {
+    border-radius: 52% 48% 62% 38% / 42% 56% 44% 58%;
+    transform: scale(0.98) rotate(-5deg);
+  }
+}
+
+@keyframes iris-unveil {
+  0% {
+    opacity: 0;
+    clip-path: circle(8% at 50% 45%);
+    transform: scale(1.12);
+  }
+  60% {
+    opacity: 1;
+    clip-path: circle(65% at 50% 50%);
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(85% at 50% 50%);
+    transform: scale(1);
+  }
+}
+
+@keyframes float-badge {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes pulse-beacon {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes text-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sheen-glide {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes scroll-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes scroll-card-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.42) rotate(-8deg);
+  }
+  70% {
+    transform: scale(0.9) rotate(4deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Motion-driven Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  z-index: 120;
+  background: linear-gradient(90deg, var(--turtle-slate), var(--turtle-teal), var(--turtle-mint), var(--turtle-cream));
+  transform-origin: 0% 50%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .hero-rise {
+    opacity: 0;
+    animation: text-rise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .portrait-iris {
+    animation: iris-unveil 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .portrait-orbit-outer {
+    animation: orbit-spin 26s linear infinite;
+  }
+
+  .portrait-orbit-inner {
+    animation: orbit-spin-reverse 18s linear infinite;
+  }
+
+  .portrait-halo {
+    animation: morph-halo 11s ease-in-out infinite;
+  }
+
+  .float-chip-1 {
+    animation: float-badge 5.2s ease-in-out infinite;
+  }
+
+  .float-chip-2 {
+    animation: float-badge 6.1s ease-in-out infinite 0.9s;
+  }
+
+  .float-chip-3 {
+    animation: float-badge 5.6s ease-in-out infinite 1.7s;
+  }
+
+  .beacon-ring {
+    animation: pulse-beacon 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .aurora-blob {
+    animation: aurora-drift 16s ease-in-out infinite;
+  }
+
+  .marquee-track {
+    animation: marquee-scroll 34s linear infinite;
+  }
+
+  .marquee-wrapper:hover .marquee-track,
+  .marquee-wrapper[data-paused='true'] .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .role-caret {
+    animation: caret-blink 1s step-end infinite;
+  }
+
+  .heart-burst {
+    animation: heart-pop 0.48s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  }
+
+  /* Scroll-driven reveal: native CSS ViewTimeline when supported, IntersectionObserver fallback otherwise */
+  @supports (animation-timeline: view()) and (animation-range: entry) {
+    .reveal-card {
+      animation: scroll-card-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 28%;
+    }
+  }
+
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-card {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .reveal-card.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: marquee-scroll 90s linear infinite;
+  }
+  .marquee-wrapper[data-paused='true'] .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Native <dialog> animation with @starting-style */
+dialog.project-dialog {
+  opacity: 0;
+  transform: translateY(18px) scale(0.97);
+  transition:
+    opacity 0.26s ease-out,
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    display 0.26s allow-discrete,
+    overlay 0.26s allow-discrete;
+}
+
+dialog.project-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog.project-dialog[open] {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+
+dialog.project-dialog::backdrop {
+  background: rgba(8, 14, 15, 0);
+  backdrop-filter: blur(0px);
+  transition:
+    background 0.26s ease-out,
+    backdrop-filter 0.26s ease-out,
+    display 0.26s allow-discrete,
+    overlay 0.26s allow-discrete;
+}
+
+dialog.project-dialog[open]::backdrop {
+  background: rgba(8, 14, 15, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+@starting-style {
+  dialog.project-dialog[open]::backdrop {
+    background: rgba(8, 14, 15, 0);
+    backdrop-filter: blur(0px);
+  }
+}

@@ -1,0 +1,185 @@
+/* ==========================================================================
+   Turtle Palette & Dual Color-Scheme Design System
+   Palette: #E5EFC1 (Cream), #A2D5AB (Mint), #39AEA9 (Teal), #557B83 (Slate)
+   ========================================================================== */
+
+:root {
+  /* Core Turtle Palette Raw Tokens */
+  --turtle-cream: #e5efc1;
+  --turtle-mint: #a2d5ab;
+  --turtle-teal: #39aea9;
+  --turtle-slate: #557b83;
+
+  /* Light Scheme Tokens */
+  --bg-canvas-light: #f6f9ec;
+  --bg-surface-light: #ffffff;
+  --bg-elevated-light: #ebf3d7;
+  --bg-glass-light: rgba(255, 255, 255, 0.78);
+  --text-primary-light: #102326;
+  --text-secondary-light: #2b545c;
+  --text-muted-light: #43666d;
+  --accent-primary-light: #1e8783;
+  --accent-strong-light: #166a67;
+  --accent-soft-light: rgba(57, 174, 169, 0.14);
+  --border-subtle-light: rgba(85, 123, 131, 0.24);
+  --border-strong-light: rgba(57, 174, 169, 0.55);
+  --cta-bg-light: #197975;
+  --cta-text-light: #f8fbef;
+  --shadow-card-light: 0 20px 50px -18px rgba(34, 68, 74, 0.16);
+  --shadow-glow-light: 0 0 45px rgba(57, 174, 169, 0.22);
+
+  /* Dark Scheme Tokens */
+  --bg-canvas-dark: #0c1213;
+  --bg-surface-dark: #131c1e;
+  --bg-elevated-dark: #192629;
+  --bg-glass-dark: rgba(19, 28, 30, 0.76);
+  --text-primary-dark: #f0f5dc;
+  --text-secondary-dark: #a2d5ab;
+  --text-muted-dark: #8fb4b8;
+  --accent-primary-dark: #39aea9;
+  --accent-strong-dark: #e5efc1;
+  --accent-soft-dark: rgba(57, 174, 169, 0.16);
+  --border-subtle-dark: rgba(162, 213, 171, 0.18);
+  --border-strong-dark: rgba(229, 239, 193, 0.4);
+  --cta-bg-dark: #39aea9;
+  --cta-text-dark: #091213;
+  --shadow-card-dark: 0 24px 60px -18px rgba(0, 0, 0, 0.65);
+  --shadow-glow-dark: 0 0 55px rgba(57, 174, 169, 0.28);
+
+  /* Default resolved values (Light first, media-query dark fallback) */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --bg-glass: var(--bg-glass-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --text-muted: var(--text-muted-light);
+  --accent-primary: var(--accent-primary-light);
+  --accent-strong: var(--accent-strong-light);
+  --accent-soft: var(--accent-soft-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --cta-bg: var(--cta-bg-light);
+  --cta-text: var(--cta-text-light);
+  --shadow-card: var(--shadow-card-light);
+  --shadow-glow: var(--shadow-glow-light);
+  --scrollbar-track: #e6eed1;
+  --scrollbar-thumb: #557b83;
+
+  /* Support both system themes natively */
+  color-scheme: light dark;
+
+  /* Typography */
+  --font-display: 'Syne', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Layout */
+  --radius-sm: 0.65rem;
+  --radius-md: 1.1rem;
+  --radius-lg: 1.65rem;
+  --radius-pill: 999px;
+  --container-max: 1200px;
+}
+
+/* Fallback for browsers without light-dark() */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --bg-glass: var(--bg-glass-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --text-muted: var(--text-muted-dark);
+    --accent-primary: var(--accent-primary-dark);
+    --accent-strong: var(--accent-strong-dark);
+    --accent-soft: var(--accent-soft-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --cta-bg: var(--cta-bg-dark);
+    --cta-text: var(--cta-text-dark);
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-glow: var(--shadow-glow-dark);
+    --scrollbar-track: #121b1d;
+    --scrollbar-thumb: #39aea9;
+  }
+}
+
+/* Reflect meta[name="color-scheme"] back to CSS color-scheme */
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: var(--bg-canvas-dark);
+  --bg-surface: var(--bg-surface-dark);
+  --bg-elevated: var(--bg-elevated-dark);
+  --bg-glass: var(--bg-glass-dark);
+  --text-primary: var(--text-primary-dark);
+  --text-secondary: var(--text-secondary-dark);
+  --text-muted: var(--text-muted-dark);
+  --accent-primary: var(--accent-primary-dark);
+  --accent-strong: var(--accent-strong-dark);
+  --accent-soft: var(--accent-soft-dark);
+  --border-subtle: var(--border-subtle-dark);
+  --border-strong: var(--border-strong-dark);
+  --cta-bg: var(--cta-bg-dark);
+  --cta-text: var(--cta-text-dark);
+  --shadow-card: var(--shadow-card-dark);
+  --shadow-glow: var(--shadow-glow-dark);
+  --scrollbar-track: #121b1d;
+  --scrollbar-thumb: #39aea9;
+}
+
+/* Modern light-dark() tokens */
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --bg-glass: light-dark(var(--bg-glass-light), var(--bg-glass-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+    --accent-primary: light-dark(var(--accent-primary-light), var(--accent-primary-dark));
+    --accent-strong: light-dark(var(--accent-strong-light), var(--accent-strong-dark));
+    --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --cta-bg: light-dark(var(--cta-bg-light), var(--cta-bg-dark));
+    --cta-text: light-dark(var(--cta-text-light), var(--cta-text-dark));
+    --shadow-card: light-dark(var(--shadow-card-light), var(--shadow-card-dark));
+    --shadow-glow: light-dark(var(--shadow-glow-light), var(--shadow-glow-dark));
+    --scrollbar-track: light-dark(#e6eed1, #121b1d);
+    --scrollbar-thumb: light-dark(#557b83, #39aea9);
+  }
+}
+
+:root {
+  accent-color: var(--accent-primary);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* View Transition circular wipe when toggling themes */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --border-subtle: CanvasText;
+    --border-strong: Highlight;
+  }
+}
